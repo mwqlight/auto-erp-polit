@@ -1,0 +1,111 @@
+/* CSS Reset - 现代化重置样式 */
+
+/* 1. 使用更直观的盒模型 */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+/* 2. 移除默认边距 */
+* {
+  margin: 0;
+  padding: 0;
+}
+
+/* 3. 允许百分比高度 */
+html, body {
+  height: 100%;
+}
+
+/* 4. 改进文本渲染 */
+body {
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* 5. 媒体元素默认样式 */
+img, picture, video, canvas, svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+/* 6. 表单元素样式重置 */
+input, button, textarea, select {
+  font: inherit;
+  border: none;
+  outline: none;
+}
+
+/* 7. 避免文本溢出 */
+p, h1, h2, h3, h4, h5, h6 {
+  overflow-wrap: break-word;
+}
+
+/* 8. 创建根堆栈上下文 */
+#root, #app {
+  isolation: isolate;
+}
+
+/* 9. 移除列表样式 */
+ul, ol {
+  list-style: none;
+}
+
+/* 10. 移除链接下划线 */
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* 11. 按钮样式重置 */
+button {
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+/* 12. 表格样式重置 */
+table {
+  border-collapse: collapse;
+  border-spacing: 0;
+}
+
+/* 13. 隐藏滚动条但保持滚动功能 */
+::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+}
+
+/* 14. 选择文本样式 */
+::selection {
+  background: rgba(0, 180, 255, 0.3);
+  color: inherit;
+}
+
+/* 15. 焦点样式 */
+:focus-visible {
+  outline: 2px solid #00b4ff;
+  outline-offset: 2px;
+}
+
+/* 16. 禁用状态 */
+:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+/* 17. 平滑滚动 */
+html {
+  scroll-behavior: smooth;
+}
+
+/* 18. 减少动画对运动敏感用户的影响 */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

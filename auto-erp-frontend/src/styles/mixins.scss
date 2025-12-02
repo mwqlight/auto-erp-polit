@@ -1,0 +1,273 @@
+/* 混合器定义 */
+
+// 响应式断点
+@mixin respond-to($breakpoint) {
+  @if map-has-key($breakpoints, $breakpoint) {
+    @media #{map-get($breakpoints, $breakpoint)} {
+      @content;
+    }
+  } @else {
+    @warn "Breakpoint #{$breakpoint} does not exist in $breakpoints map.";
+  }
+}
+
+// 文本截断
+@mixin text-truncate($lines: 1) {
+  @if $lines == 1 {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  } @else {
+    display: -webkit-box;
+    -webkit-line-clamp: $lines;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+}
+
+// 玻璃态效果
+@mixin glass-effect($blur: 10px, $opacity: 0.1) {
+  background: rgba(255, 255, 255, $opacity);
+  backdrop-filter: blur($blur);
+  -webkit-backdrop-filter: blur($blur);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+// 卡片效果
+@mixin card-style($elevation: md) {
+  background: $bg-card;
+  border-radius: $border-radius-lg;
+  border: 1px solid $border-light;
+  
+  @if $elevation == sm {
+    box-shadow: $shadow-sm;
+  } @else if $elevation == md {
+    box-shadow: $shadow-md;
+  } @else if $elevation == lg {
+    box-shadow: $shadow-lg;
+  } @else if $elevation == xl {
+    box-shadow: $shadow-xl;
+  }
+  
+  &:hover {
+    background: $bg-hover;
+    border-color: $border-color;
+    transform: translateY(-2px);
+    transition: all $transition-normal;
+  }
+}
+
+// 按钮样式
+@mixin button-style($type: primary, $size: md) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: $border-radius-md;
+  font-weight: $font-weight-medium;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all $transition-fast;
+  
+  // 尺寸
+  @if $size == sm {
+    padding: $spacing-xs $spacing-sm;
+    font-size: $font-size-sm;
+    height: 32px;
+  } @else if $size == md {
+    padding: $spacing-sm $spacing-md;
+    font-size: $font-size-md;
+    height: 40px;
+  } @else if $size == lg {
+    padding: $spacing-md $spacing-lg;
+    font-size: $font-size-lg;
+    height: 48px;
+  }
+  
+  // 类型
+  @if $type == primary {
+    background: linear-gradient(135deg, $primary-color, darken($primary-color, 10%));
+    color: white;
+    
+    &:hover {
+      background: linear-gradient(135deg, lighten($primary-color, 5%), $primary-color);
+      box-shadow: $glow-primary;
+    }
+    
+    &:active {
+      transform: translateY(1px);
+    }
+  } @else if $type == secondary {
+    background: transparent;
+    color: $text-primary;
+    border: 1px solid $border-color;
+    
+    &:hover {
+      background: $bg-hover;
+      border-color: $primary-color;
+    }
+  } @else if $type == ghost {
+    background: transparent;
+    color: $text-primary;
+    
+    &:hover {
+      background: $bg-hover;
+    }
+  }
+  
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+  }
+}
+
+// 输入框样式
+@mixin input-style {
+  width: 100%;
+  padding: $spacing-sm $spacing-md;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid $border-light;
+  border-radius: $border-radius-md;
+  color: $text-primary;
+  font-size: $font-size-md;
+  transition: all $transition-fast;
+  
+  &::placeholder {
+    color: $text-disabled;
+  }
+  
+  &:focus {
+    outline: none;
+    border-color: $primary-color;
+    box-shadow: 0 0 0 2px rgba($primary-color, 0.2);
+    background: rgba(255, 255, 255, 0.08);
+  }
+  
+  &:hover {
+    border-color: $border-color;
+  }
+}
+
+// 动画关键帧
+@mixin keyframes($name) {
+  @-webkit-keyframes #{$name} {
+    @content;
+  }
+  @keyframes #{$name} {
+    @content;
+  }
+}
+
+// 脉冲动画
+@include keyframes(pulse) {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.05);
+    opacity: 0.7;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+// 闪烁动画
+@include keyframes(blink) {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+// 浮动动画
+@include keyframes(float) {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+// 旋转动画
+@include keyframes(spin) {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+// 渐变背景动画
+@include keyframes(gradient) {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+// 应用动画
+@mixin animation($name, $duration: 1s, $timing: ease, $delay: 0s, $iteration: infinite, $direction: normal) {
+  animation: $name $duration $timing $delay $iteration $direction;
+}
+
+// 3D变换
+@mixin transform3d($x: 0, $y: 0, $z: 0) {
+  transform: translate3d($x, $y, $z);
+}
+
+// 透视效果
+@mixin perspective($value: $perspective) {
+  perspective: $value;
+  -webkit-perspective: $value;
+}
+
+// 数据可视化工具类
+@mixin chart-container {
+  background: $bg-card;
+  border-radius: $border-radius-lg;
+  padding: $spacing-lg;
+  border: 1px solid $border-light;
+}
+
+@mixin chart-title {
+  font-size: $font-size-lg;
+  font-weight: $font-weight-semibold;
+  color: $text-primary;
+  margin-bottom: $spacing-md;
+}
+
+// 响应式网格
+@mixin grid($columns: 1, $gap: $spacing-md) {
+  display: grid;
+  grid-template-columns: repeat($columns, 1fr);
+  gap: $gap;
+}
+
+@mixin grid-responsive($breakpoint: md) {
+  @include respond-to($breakpoint) {
+    @content;
+  }
+}
+
+// 断点映射
+$breakpoints: (
+  xs: "(max-width: #{$breakpoint-xs})",
+  sm: "(max-width: #{$breakpoint-sm})",
+  md: "(max-width: #{$breakpoint-md})",
+  lg: "(max-width: #{$breakpoint-lg})",
+  xl: "(max-width: #{$breakpoint-xl})",
+  xxl: "(max-width: #{$breakpoint-xxl})"
+);

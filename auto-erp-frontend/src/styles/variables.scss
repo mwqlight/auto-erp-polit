@@ -1,0 +1,126 @@
+/* 颜色变量定义 */
+
+// 主色调 - 深空紫与量子蓝
+$primary-color: #00b4ff;
+$primary-dark: #0d0723;
+$primary-light: #1a0f4a;
+
+// 辅助色
+$secondary-color: #ff6b35; // 活力橙
+$success-color: #00ff9d;   // 生态绿
+$warning-color: #ffd700;   // 警示黄
+$danger-color: #ff3860;    // 危险红
+$info-color: #7957d5;      // 信息紫
+
+// 中性色
+$text-primary: #ffffff;
+$text-secondary: rgba(255, 255, 255, 0.8);
+$text-tertiary: rgba(255, 255, 255, 0.6);
+$text-disabled: rgba(255, 255, 255, 0.4);
+
+$bg-primary: #0d0723;
+$bg-secondary: #1a0f4a;
+$bg-tertiary: #2a1f6b;
+$bg-card: rgba(255, 255, 255, 0.05);
+$bg-hover: rgba(255, 255, 255, 0.1);
+$bg-active: rgba(255, 255, 255, 0.15);
+
+$border-color: rgba(255, 255, 255, 0.2);
+$border-light: rgba(255, 255, 255, 0.1);
+$border-dark: rgba(255, 255, 255, 0.3);
+
+// 渐变
+$gradient-primary: linear-gradient(135deg, $primary-dark 0%, $primary-light 50%, $primary-dark 100%);
+$gradient-card: linear-gradient(135deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0.02) 100%);
+$gradient-accent: linear-gradient(135deg, $primary-color 0%, $success-color 100%);
+
+// 阴影
+$shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3);
+$shadow-md: 0 4px 16px rgba(0, 0, 0, 0.4);
+$shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.5);
+$shadow-xl: 0 16px 48px rgba(0, 0, 0, 0.6);
+
+// 发光效果
+$glow-primary: 0 0 20px rgba(0, 180, 255, 0.5);
+$glow-success: 0 0 20px rgba(0, 255, 157, 0.5);
+$glow-warning: 0 0 20px rgba(255, 107, 53, 0.5);
+$glow-danger: 0 0 20px rgba(255, 56, 96, 0.5);
+
+// 尺寸变量
+$header-height: 64px;
+$sidebar-width: 280px;
+$sidebar-collapsed-width: 80px;
+$footer-height: 48px;
+
+// 间距
+$spacing-xs: 4px;
+$spacing-sm: 8px;
+$spacing-md: 16px;
+$spacing-lg: 24px;
+$spacing-xl: 32px;
+$spacing-xxl: 48px;
+
+// 边框圆角
+$border-radius-sm: 4px;
+$border-radius-md: 8px;
+$border-radius-lg: 12px;
+$border-radius-xl: 16px;
+$border-radius-full: 50%;
+
+// 字体大小
+$font-size-xs: 12px;
+$font-size-sm: 14px;
+$font-size-md: 16px;
+$font-size-lg: 18px;
+$font-size-xl: 20px;
+$font-size-xxl: 24px;
+$font-size-xxxl: 32px;
+
+// 字体权重
+$font-weight-light: 300;
+$font-weight-normal: 400;
+$font-weight-medium: 500;
+$font-weight-semibold: 600;
+$font-weight-bold: 700;
+
+// 过渡动画
+$transition-fast: 0.15s ease;
+$transition-normal: 0.3s ease;
+$transition-slow: 0.5s ease;
+
+// z-index 层级
+$z-index-dropdown: 1000;
+$z-index-sticky: 1020;
+$z-index-fixed: 1030;
+$z-index-modal-backdrop: 1040;
+$z-index-modal: 1050;
+$z-index-popover: 1060;
+$z-index-tooltip: 1070;
+$z-index-toast: 1080;
+
+// 断点
+$breakpoint-xs: 480px;
+$breakpoint-sm: 576px;
+$breakpoint-md: 768px;
+$breakpoint-lg: 992px;
+$breakpoint-xl: 1200px;
+$breakpoint-xxl: 1600px;
+
+// 3D效果变量
+$perspective: 1000px;
+$transform-distance: 50px;
+
+// 数据可视化颜色
+$chart-colors: (
+  primary: $primary-color,
+  secondary: $secondary-color,
+  success: $success-color,
+  warning: $warning-color,
+  danger: $danger-color,
+  info: $info-color,
+  purple: #7957d5,
+  pink: #ff6b8b,
+  cyan: #00d4ff,
+  orange: #ff8c42,
+  teal: #20c997
+);
